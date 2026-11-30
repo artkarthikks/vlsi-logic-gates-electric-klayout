@@ -1,0 +1,21 @@
+*** SPICE deck for cell nor2{lay} from library noname
+*** Created on Sun Aug 16, 2026 14:36:58
+*** Last revised on Mon Aug 17, 2026 14:25:48
+*** Written on Mon Nov 30, 2026 13:09:24 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+* Model cards described in this file:
+.include C:\Users\Dell\OneDrive\Documents\vlsi\mos_models.txt
+
+*** TOP LEVEL CELL: nor2{lay}
+Mnmos@1 out A gnd gnd NMOS L=2U W=4U AS=9.2P AD=6.133P PS=19.6U PD=10.067U
+Mnmos@2 gnd B out gnd NMOS L=2U W=4U AS=6.133P AD=9.2P PS=10.067U PD=19.6U
+Mpmos@1 net@0 A vdd vdd PMOS L=2U W=8U AS=20P AD=4.8P PS=37U PD=9.2U
+Mpmos@2 out B net@0 vdd PMOS L=2U W=8U AS=4.8P AD=6.133P PS=9.2U PD=10.067U
+
+* Spice Code nodes in cell cell 'nor2{lay}'
+vdd vdd 0 dc 1.8
+va A 0 pulse (0 1.8 0 0.1n 0.1n 10n 20n)
+vb B 0 pulse (0 1.8 0 0.1n 0.1n 20n 40n)
+.tran 1n 100n
+.END
